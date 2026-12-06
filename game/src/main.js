@@ -102,6 +102,13 @@ window.addEventListener('keydown', (e) => {
     state.muted = !state.muted;
   }
   if (e.key === 'Escape' && state.dialogue) state.dialogue = null;
+  // Space / Enter advance dialogue, like a click — and refresh the status line
+  // so the screen-reader text no longer quotes a dismissed line.
+  if ((e.key === ' ' || e.key === 'Enter') && state.dialogue) {
+    e.preventDefault();
+    state.dialogue = null;
+    announce();
+  }
 });
 
 const { shot, seed } = shotFromUrl();
